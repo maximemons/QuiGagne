@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QuiGagne</title>
+  <meta name="description" content="Compteur de scores pour jeux de société : feuilles configurables, classement en direct et historique des parties. Tout reste sur l’appareil.">
+  <meta name="theme-color" content="#EEEDF4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12111C" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="QuiGagne">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icônes réutilisées (navigation, actions) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pawn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="3.5"/><path d="M9.5 10.5h5L17 18H7z"/><rect x="5" y="18" width="14" height="3" rx="1.5"/></symbol>
+    <symbol id="i-pawn-solid" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6.3" r="4.2"/><path d="M9.2 10.8h5.6l3.3 7.7H5.9z"/><rect x="4" y="17.6" width="16" height="4" rx="2"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 14v4M8 21h8M9.5 18h5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#partie" aria-label="QuiGagne, partie">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>QuiGagne</span>
+    </a>
+    <button class="account-btn" id="settingsBtn" type="button" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-gear"/></svg>
+      <span>Réglages</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= Partie ================= -->
+    <section class="view" id="view-partie" aria-label="Partie">
+
+      <!-- Préparation -->
+      <div id="setup">
+        <h1>Nouvelle partie</h1>
+        <p class="lede">Choisissez une feuille, posez les pions, et que le meilleur gagne.</p>
+
+        <div class="panel">
+          <label class="field-label" for="setupSheet">Feuille de score</label>
+          <select id="setupSheet" class="field"></select>
+          <p class="muted sheet-desc" id="setupSheetDesc"></p>
+        </div>
+
+        <div class="panel">
+          <div class="row spread">
+            <span class="field-label" id="lblPlayers" style="margin:0">Joueurs</span>
+            <span class="muted small" id="playerCount"></span>
+          </div>
+          <ul class="players" id="setupPlayers" aria-labelledby="lblPlayers"></ul>
+          <form class="add-player" id="addPlayerForm" autocomplete="off">
+            <label class="sr-only" for="newPlayer">Nom du joueur</label>
+            <input id="newPlayer" class="field" type="text" maxlength="24" placeholder="Prénom ou surnom" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+            <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button>
+          </form>
+          <div id="knownWrap" hidden>
+            <span class="field-label" id="lblKnown" style="margin-top:14px">Déjà venus jouer</span>
+            <div class="chips" id="knownPlayers" role="group" aria-labelledby="lblKnown"></div>
+          </div>
+        </div>
+
+        <button class="btn primary block big" id="startGame" type="button">
+          <svg aria-hidden="true"><use href="#i-play"/></svg><span>Commencer la partie</span>
+        </button>
+      </div>
+
+      <!-- Partie en cours -->
+      <div id="play" hidden>
+        <div class="play-head">
+          <div>
+            <h1 id="playTitle"></h1>
+            <p class="lede" id="playProgress" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="board" id="board" aria-hidden="true"></div>
+        <p class="sr-only" id="leaderText" aria-live="polite"></p>
+
+        <div class="table-wrap" id="tableWrap">
+          <table class="scores" id="scoreTable"></table>
+        </div>
+
+        <div class="play-actions">
+          <button class="btn primary block big" id="commitRound" type="button">
+            <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Valider la manche</span>
+          </button>
+          <div class="row tools">
+            <button class="btn" id="signBtn" type="button" title="Changer le signe du score sélectionné">±<span class="sr-only"> Changer le signe</span></button>
+            <button class="btn" id="undoRound" type="button"><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Annuler la manche</span></button>
+            <button class="btn" id="finishGame" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg><span>Terminer</span></button>
+          </div>
+          <button class="btn danger ghost block" id="abandonGame" type="button">Abandonner la partie</button>
+        </div>
+      </div>
+
+      <!-- Résultat -->
+      <div id="result" hidden>
+        <h1>Partie terminée</h1>
+        <p class="lede" id="resultLede" aria-live="polite"></p>
+        <div class="podium" id="podium" aria-hidden="true"></div>
+        <ol class="final" id="finalList"></ol>
+        <button class="btn primary block big" id="rematch" type="button">
+          <svg aria-hidden="true"><use href="#i-play"/></svg><span>Rejouer avec les mêmes joueurs</span>
+        </button>
+        <div class="row tools">
+          <button class="btn" id="newGame" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Nouvelle partie</span></button>
+          <button class="btn" id="reopenGame" type="button"><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Corriger la dernière manche</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Feuilles ================= -->
+    <section class="view" id="view-feuilles" aria-labelledby="t-feuilles">
+      <h1 id="t-feuilles">Feuilles de score</h1>
+      <p class="lede">Une feuille fixe les règles du décompte : par manches ou par lignes, qui gagne, et quand la partie s’arrête.</p>
+
+      <button class="btn primary block" id="newSheet" type="button">
+        <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Créer une feuille</span>
+      </button>
+
+      <h2 class="section-title" id="customTitle" hidden>Vos feuilles</h2>
+      <ul class="sheets" id="customSheets"></ul>
+
+      <h2 class="section-title">Prêtes à l’emploi</h2>
+      <ul class="sheets" id="presetSheets"></ul>
+    </section>
+
+    <!-- ================= Historique ================= -->
+    <section class="view" id="view-historique" aria-labelledby="t-histo">
+      <h1 id="t-histo">Historique</h1>
+      <p class="lede" id="histoLede"></p>
+
+      <div id="histoContent">
+        <div class="panel">
+          <h2 class="panel-title">Palmarès</h2>
+          <table class="palmares" id="palmares">
+            <thead><tr><th scope="col">Joueur</th><th scope="col">Victoires</th><th scope="col">Parties</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title">Parties</h2>
+        <ul class="games" id="gamesList"></ul>
+        <button class="btn danger ghost block" id="clearHistory" type="button">Effacer l’historique</button>
+      </div>
+
+      <div class="empty" id="histoEmpty" hidden>
+        <p>Les parties terminées s’affichent ici, avec le palmarès de chaque joueur.</p>
+        <a class="btn primary" href="#partie"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Lancer une partie</span></a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#partie"><svg aria-hidden="true"><use href="#i-pawn"/></svg>Partie</a></li>
+      <li><a href="#feuilles"><svg aria-hidden="true"><use href="#i-sheet"/></svg>Feuilles</a></li>
+      <li><a href="#historique"><svg aria-hidden="true"><use href="#i-trophy"/></svg>Historique</a></li>
+    </ul>
+  </nav>
+
+  <!-- Éditeur de feuille -->
+  <dialog id="sheetDialog" aria-labelledby="sheetDlgTitle">
+    <form class="dialog-body" id="sheetForm" method="dialog" novalidate>
+      <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+      <h2 id="sheetDlgTitle">Nouvelle feuille</h2>
+
+      <label class="field-label" for="shName">Nom</label>
+      <input class="field" id="shName" type="text" maxlength="40" placeholder="Ex. : Tarot du jeudi" autocomplete="off">
+
+      <span class="field-label" id="lblMode">Décompte</span>
+      <div class="chips" role="radiogroup" aria-labelledby="lblMode">
+        <label class="chip radio"><input type="radio" name="shMode" value="rounds"><span>Par manches <small>une ligne par manche</small></span></label>
+        <label class="chip radio"><input type="radio" name="shMode" value="categories"><span>Par lignes <small>une case par catégorie</small></span></label>
+      </div>
+
+      <span class="field-label" id="lblWinner">Qui gagne</span>
+      <div class="chips" role="radiogroup" aria-labelledby="lblWinner">
+        <label class="chip radio"><input type="radio" name="shWinner" value="high"><span>Le plus grand score</span></label>
+        <label class="chip radio"><input type="radio" name="shWinner" value="low"><span>Le plus petit score</span></label>
+      </div>
+
+      <div id="shRoundsOpts">
+        <span class="field-label" id="lblEnd">Fin de partie</span>
+        <div class="chips" role="radiogroup" aria-labelledby="lblEnd">
+          <label class="chip radio"><input type="radio" name="shEnd" value="free"><span>Quand on veut</span></label>
+          <label class="chip radio"><input type="radio" name="shEnd" value="target"><span>À un score</span></label>
+          <label class="chip radio"><input type="radio" name="shEnd" value="rounds"><span>Après N manches</span></label>
+        </div>
+        <div id="shEndValueWrap">
+          <label class="field-label" for="shEndValue" id="lblEndValue">Score de fin</label>
+          <input class="field narrow" id="shEndValue" type="number" inputmode="numeric" min="1" step="1">
+        </div>
+      </div>
+
+      <div id="shCatsOpts">
+        <label class="field-label" for="shCats">Lignes de la feuille <small class="muted">une par ligne</small></label>
+        <textarea class="field" id="shCats" rows="7" placeholder="Monuments&#10;Routes&#10;Villes"></textarea>
+        <label class="switch" style="margin-top:14px">
+          <span>
+            <strong>Bonus</strong><br>
+            <span class="muted">Des points en plus quand les premières lignes atteignent un seuil.</span>
+          </span>
+          <input type="checkbox" id="shBonus">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <div class="bonus-grid" id="shBonusFields">
+          <label>Premières lignes<input class="field" id="shBonusCount" type="number" inputmode="numeric" min="1" step="1"></label>
+          <label>Seuil<input class="field" id="shBonusThreshold" type="number" inputmode="numeric" step="1"></label>
+          <label>Points<input class="field" id="shBonusPoints" type="number" inputmode="numeric" step="1"></label>
+        </div>
+      </div>
+
+      <p class="form-error" id="sheetError" role="alert"></p>
+      <div class="row dialog-actions">
+        <button class="btn danger ghost" id="sheetDelete" type="button">Supprimer</button>
+        <button class="btn primary" id="sheetSave" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Réglages -->
+  <dialog id="settingsDialog" aria-labelledby="setTitle">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+      <h2 id="setTitle">Réglages</h2>
+
+      <section>
+        <p class="muted">Tout reste dans ce navigateur : feuilles, parties et noms des joueurs ne sont envoyés nulle part.</p>
+      </section>
+
+      <section>
+        <label class="switch" style="margin-bottom:14px">
+          <span>Garder l’écran allumé pendant une partie</span>
+          <input type="checkbox" id="prefAwake">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch">
+          <span>Son et vibration</span>
+          <input type="checkbox" id="prefSound">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section>
+        <h3>Sauvegarde</h3>
+        <p class="muted" style="margin-top:0">Pour retrouver vos feuilles et votre historique sur un autre appareil. Le fichier contient les noms des joueurs : gardez-le pour vous.</p>
+        <div class="row">
+          <button class="btn small" id="exportBtn" type="button">Exporter</button>
+          <button class="btn small" id="importBtn" type="button">Importer</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </section>
+
+      <section>
+        <p class="muted" style="margin-top:0">Supprime les réglages, les feuilles personnalisées, la partie en cours et tout l’historique de cet appareil.</p>
+        <button class="btn danger small" id="wipeLocal" type="button">Effacer les données de cet appareil</button>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
