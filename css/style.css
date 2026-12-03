@@ -172,6 +172,9 @@ main:has(#view-partie.is-active #play:not([hidden])) { max-width: var(--max-wide
 }
 .field:focus { outline: 2px solid var(--cerise); outline-offset: 0; border-color: transparent; }
 .field.narrow { max-width: 160px; }
+.sheet-search-label { margin-top: 22px; }
+input[type="search"].field { -webkit-appearance: none; appearance: none; }
+#sheetSearchEmpty { margin-top: 16px; }
 select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
 textarea.field { resize: vertical; line-height: 1.5; }
 .sheet-desc { margin: 10px 0 0; font-size: 0.925rem; }

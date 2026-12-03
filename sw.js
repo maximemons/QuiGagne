@@ -4,7 +4,7 @@
  *  - Ni scores ni noms de joueurs ne passent par le réseau ou le cache : seuls les fichiers de l’appli y sont.
  *  - Polices Google : mises en cache à la première visite.
  */
-const VERSION = "qg-v1.0.0";
+const VERSION = "qg-v1.1.0";
 const SHELL = [
   "./",
   "index.html",

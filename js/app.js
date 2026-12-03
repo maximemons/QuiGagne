@@ -7,7 +7,7 @@ import {
   isOver, emptyCells, progressText, trackPositions, describeSheet, normalizeSheet,
   playerKey, playerStats, knownPlayers,
 } from "./score-core.js";
-import { PRESETS, DEFAULT_SHEET_ID } from "./presets.js";
+import { PRESETS, PRESET_GROUPS, DEFAULT_SHEET_ID } from "./presets.js";
 import { feedback, rollNumber, hop } from "./effects.js";
 import { Store } from "./store.js";
 
@@ -122,7 +122,8 @@ function renderSetup() {
   const custom = store.customSheets();
   select.replaceChildren(
     custom.length ? h("optgroup", { label: "Vos feuilles" }, custom.map((s) => h("option", { value: s.id }, s.name))) : null,
-    h("optgroup", { label: "Prêtes à l’emploi" }, PRESETS.map((s) => h("option", { value: s.id }, s.name)))
+    ...presetsByGroup().map(({ group, sheets }) =>
+      h("optgroup", { label: group.label }, sheets.map((s) => h("option", { value: s.id }, s.name))))
   );
   const sheet = sheetById(state.setup.sheetId);
   state.setup.sheetId = sheet.id;
@@ -686,12 +687,32 @@ function sheetCard(sheet) {
   );
 }
 
+/** Feuilles prêtes à l'emploi rangées par famille, dans l'ordre de PRESET_GROUPS. */
+function presetsByGroup(filter = () => true) {
+  return PRESET_GROUPS
+    .map((group) => ({ group, sheets: PRESETS.filter((s) => (s.group ?? "libre") === group.id && filter(s)) }))
+    .filter((g) => g.sheets.length > 0);
+}
+
+/** Texte comparable : sans casse ni accents. */
+const fold = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr-FR");
+
 function renderSheets() {
-  const custom = store.customSheets();
+  const q = fold($("#sheetSearch").value.trim());
+  const groupLabel = (s) => PRESET_GROUPS.find((g) => g.id === s.group)?.label ?? "";
+  const match = (s) => !q || fold(`${s.name} ${s.builtin ? groupLabel(s) : ""}`).includes(q);
+  const custom = store.customSheets().filter(match);
   $("#customTitle").hidden = custom.length === 0;
   $("#customSheets").replaceChildren(...custom.map(sheetCard));
-  $("#presetSheets").replaceChildren(...PRESETS.map(sheetCard));
+  const groups = presetsByGroup(match);
+  $("#presetSheets").replaceChildren(...groups.flatMap(({ group, sheets }) => [
+    h("h2", { class: "section-title" }, group.label),
+    h("ul", { class: "sheets" }, sheets.map(sheetCard)),
+  ]));
+  $("#sheetSearchEmpty").hidden = custom.length > 0 || groups.length > 0;
 }
+
+$("#sheetSearch").addEventListener("input", renderSheets);
 
 $("#view-feuilles").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-act]");

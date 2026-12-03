@@ -143,11 +143,14 @@
         <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Créer une feuille</span>
       </button>
 
+      <label class="field-label sheet-search-label" for="sheetSearch">Chercher un jeu</label>
+      <input class="field" id="sheetSearch" type="search" placeholder="Ex. : Tarot, Carcassonne, dés…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <p class="muted" id="sheetSearchEmpty" hidden>Aucune feuille ne correspond. Essayez « Partie libre » ou créez la vôtre.</p>
+
       <h2 class="section-title" id="customTitle" hidden>Vos feuilles</h2>
       <ul class="sheets" id="customSheets"></ul>
 
-      <h2 class="section-title">Prêtes à l’emploi</h2>
-      <ul class="sheets" id="presetSheets"></ul>
+      <div id="presetSheets"></div>
     </section>
 
     <!-- ================= Historique ================= -->

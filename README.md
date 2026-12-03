@@ -14,21 +14,53 @@ Une **feuille** fixe les règles du décompte. Deux façons de compter :
 
 Dans les deux cas, on choisit **qui gagne** : le plus grand score ou le plus petit (points de pénalité).
 
-Feuilles prêtes à l’emploi :
+Feuilles prêtes à l’emploi, rangées par famille (dans le menu de préparation comme dans l’onglet **Feuilles**, où un champ de recherche filtre par nom de jeu ou par famille) :
 
-| Feuille                   | Décompte       | Gagne         | Fin de partie                        |
-| ------------------------- | -------------- | ------------- | ------------------------------------ |
-| Partie libre              | Manches        | Plus grand    | Quand on veut                        |
-| Partie libre, score bas   | Manches        | Plus petit    | Quand on veut                        |
-| Skyjo                     | Manches        | Plus petit    | À 100                                |
-| 6 qui prend !             | Manches        | Plus petit    | À 66                                 |
-| Uno                       | Manches        | Plus grand    | À 500                                |
-| Flip 7                    | Manches        | Plus grand    | À 200                                |
-| Belote (une colonne par équipe) | Manches  | Plus grand    | À 1 000                              |
-| Scrabble                  | Manches        | Plus grand    | Quand on veut                        |
-| Yams                      | 13 lignes      | Plus grand    | Feuille remplie ; bonus de 35 si les six premières lignes font 63 |
-| 7 Wonders                 | 7 lignes       | Plus grand    | Feuille remplie                      |
-| Wingspan                  | 6 lignes       | Plus grand    | Feuille remplie                      |
+| Feuille                         | Décompte  | Gagne      | Fin de partie |
+| ------------------------------- | --------- | ---------- | ------------- |
+| **Pour tous les jeux**          |           |            |               |
+| Partie libre                    | Manches   | Plus grand | Quand on veut |
+| Partie libre, score bas         | Manches   | Plus petit | Quand on veut |
+| Manches gagnées                 | Manches   | Plus grand | Quand on veut (1 au gagnant de la manche) |
+| Premier à 3 victoires           | Manches   | Plus grand | À 3 |
+| **Jeux de cartes**              |           |            |               |
+| Skyjo                           | Manches   | Plus petit | À 100 |
+| Skyjo Action                    | Manches   | Plus petit | À 100 |
+| 6 qui prend !                   | Manches   | Plus petit | À 66 |
+| Uno                             | Manches   | Plus grand | À 500 |
+| Flip 7                          | Manches   | Plus grand | À 200 |
+| Belote (une colonne par équipe) | Manches   | Plus grand | À 1 000 |
+| Coinche (une colonne par équipe)| Manches   | Plus grand | À 2 000 |
+| Tarot                           | Manches   | Plus grand | Quand on veut |
+| Rami                            | Manches   | Plus petit | Quand on veut |
+| Mah-Jong                        | Manches   | Plus grand | Quand on veut |
+| Love Letter                     | Manches   | Plus grand | À 4 pions Faveur |
+| Saboteur                        | Manches   | Plus grand | Après 3 manches |
+| Munchkin                        | Manches   | Plus grand | Niveau 10 |
+| Boss Monster                    | Manches   | Plus grand | À 10 âmes |
+| The Game (coopératif)           | Manches   | Plus petit | Quand on veut |
+| Citadelles                      | 5 lignes  | Plus grand | Feuille remplie |
+| Courtisans                      | 3 lignes  | Plus grand | Feuille remplie |
+| 7 Wonders Architects            | 4 lignes  | Plus grand | Feuille remplie |
+| **Jeux de dés**                 |           |            |               |
+| Yams                            | 13 lignes | Plus grand | Feuille remplie ; bonus de 35 si les six premières lignes font 63 |
+| 10 000                          | Manches   | Plus grand | À 10 000 |
+| Catan, le jeu de dés            | Manches   | Plus grand | Après 15 tours |
+| **Plateaux et tuiles**          |           |            |               |
+| Scrabble                        | Manches   | Plus grand | Quand on veut |
+| Carcassonne                     | 5 lignes  | Plus grand | Feuille remplie |
+| Akropolis                       | 6 lignes  | Plus grand | Feuille remplie |
+| Harmonies                       | 6 lignes  | Plus grand | Feuille remplie |
+| Rising Sun                      | 4 lignes  | Plus grand | Feuille remplie |
+| 7 Wonders                       | 7 lignes  | Plus grand | Feuille remplie |
+| Wingspan                        | 6 lignes  | Plus grand | Feuille remplie |
+| Trivial Pursuit                 | Manches   | Plus grand | À 6 camemberts |
+| **Ambiance et duels**           |           |            |               |
+| Dixit                           | Manches   | Plus grand | À 30 |
+| Blanc Manger Coco               | Manches   | Plus grand | Quand on veut |
+| Backgammon (match)              | Manches   | Plus grand | Match en 7 |
+| Abalone                         | Manches   | Plus grand | À 6 billes |
+| Awalé                           | Manches   | Plus grand | À 25 graines |
 
 Les feuilles prêtes à l’emploi ne se modifient pas : on les **duplique** pour en faire une variante (règles maison, autre score de fin). Les feuilles personnalisées se créent, se modifient et se suppriment dans l’onglet **Feuilles**. Supprimer une feuille ne touche pas aux parties déjà jouées : chaque partie garde une copie de sa feuille.
 
@@ -117,7 +149,7 @@ index.html
 css/style.css
 js/app.js                navigation, préparation, partie, piste, résultat, feuilles, historique, réglages
 js/score-core.js         calculs : saisie, totaux, bonus, classement, fin de partie, palmarès
-js/presets.js            feuilles prêtes à l’emploi (Skyjo, Yams, 7 Wonders…)
+js/presets.js            feuilles prêtes à l’emploi (Skyjo, Tarot, Carcassonne…) et leurs familles
 js/effects.js            son, vibration, totaux qui défilent, pions qui sautent
 js/store.js              stockage dans le navigateur : réglages, feuilles, partie en cours, historique, sauvegarde
 sw.js                    service worker : hors ligne, cache des polices
